@@ -287,8 +287,16 @@ dl:not(:has(dt ~ dt)) > dd {
     overflow-wrap: anywhere;
 }
 
-/* el estado abre la ficha: la misma fila dl pero pesa como título */
+/* el estado abre la ficha: la misma fila dl pero pesa como título;
+   el chip visual lo separa de las filas de materiales que siguen */
 dl.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--chico);
+    padding: calc(var(--chico) / 4) var(--chico);
+    border: var(--linea-fina) solid var(--borde);
+    border-radius: var(--radio-pill);
+    background: var(--superficie);
     color: var(--acento);
     font-weight: 600;
 }

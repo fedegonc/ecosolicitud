@@ -117,7 +117,7 @@
                            autocomplete="name" th:placeholder="#{nueva.nombre.ejemplo}"
                            aria-describedby="err-nombre"
                            th:attr="hx-post=@{${rutas.NUEVA_VALIDAR}(campo='nombre')},aria-invalid=${#fields.hasErrors('nombre')}"
-                           hx-trigger="blur" hx-target="next .error" hx-swap="innerHTML"
+                           hx-trigger="blur" hx-sync="closest form:abort" hx-target="next .error" hx-swap="innerHTML"
                            hx-include="closest form">
                     <span class="error" id="err-nombre" role="alert"><span th:errors="*{nombre}"></span></span>
                 </label>
@@ -128,7 +128,7 @@
                            inputmode="tel" autocomplete="tel" th:placeholder="#{nueva.contacto.ejemplo}"
                            aria-describedby="ayuda-contacto err-contacto"
                            th:attr="hx-post=@{${rutas.NUEVA_VALIDAR}(campo='contacto')},aria-invalid=${#fields.hasErrors('contacto')}"
-                           hx-trigger="blur" hx-target="next .error" hx-swap="innerHTML"
+                           hx-trigger="blur" hx-sync="closest form:abort" hx-target="next .error" hx-swap="innerHTML"
                            hx-include="closest form">
                     <span class="ayuda" id="ayuda-contacto" th:text="#{nueva.contacto.ayuda}">Ayuda</span>
                     <span class="error" id="err-contacto" role="alert"><span th:errors="*{contacto}"></span></span>
@@ -146,7 +146,7 @@
                            autocomplete="street-address"
                            aria-describedby="err-direccion"
                            th:attr="hx-post=@{${rutas.NUEVA_VALIDAR}(campo='direccion')},aria-invalid=${#fields.hasErrors('direccion')}"
-                           hx-trigger="blur" hx-target="next .error" hx-swap="innerHTML"
+                           hx-trigger="blur" hx-sync="closest form:abort" hx-target="next .error" hx-swap="innerHTML"
                            hx-include="closest form">
                     <span class="error" id="err-direccion" role="alert"><span th:errors="*{direccion}"></span></span>
                 </label>
@@ -156,7 +156,7 @@
                     <input type="text" th:field="*{referencia}" th:maxlength="${limites.REFERENCIA}"
                            aria-describedby="err-referencia"
                            th:attr="hx-post=@{${rutas.NUEVA_VALIDAR}(campo='referencia')},aria-invalid=${#fields.hasErrors('referencia')}"
-                           hx-trigger="blur" hx-target="next .error" hx-swap="innerHTML"
+                           hx-trigger="blur" hx-sync="closest form:abort" hx-target="next .error" hx-swap="innerHTML"
                            hx-include="closest form">
                     <span class="error" id="err-referencia" role="alert"><span th:errors="*{referencia}"></span></span>
                 </label>
@@ -166,7 +166,7 @@
                     <textarea th:field="*{nota}" rows="2" th:maxlength="${limites.NOTA}"
                               aria-describedby="err-nota"
                               th:attr="hx-post=@{${rutas.NUEVA_VALIDAR}(campo='nota')},aria-invalid=${#fields.hasErrors('nota')}"
-                              hx-trigger="blur" hx-target="next .error" hx-swap="innerHTML"
+                              hx-trigger="blur" hx-sync="closest form:abort" hx-target="next .error" hx-swap="innerHTML"
                               hx-include="closest form"></textarea>
                     <span class="error" id="err-nota" role="alert"><span th:errors="*{nota}"></span></span>
                 </label>

@@ -58,7 +58,8 @@ final class DesignDatos {
                     articulo(ids, "Orgánicos y restos de poda"));
         };
         return List.of(
-                new Accion("camion", "ds.accion.retiro", Rutas.NUEVA),
+                new Accion("camion", "ds.accion.retiro",
+                        Rutas.NUEVA + "?ciudad=" + localidad.getSlug()),
                 new Accion("libro", "ds.accion.material", Rutas.GUIA),
                 new Accion("pin", "ds.accion.llevar", Rutas.ACOPIOS),
                 propia,
