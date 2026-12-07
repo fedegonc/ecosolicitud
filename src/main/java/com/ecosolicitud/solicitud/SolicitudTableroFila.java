@@ -1,6 +1,6 @@
 package com.ecosolicitud.solicitud;
 
-import java.time.Instant;
+import java.time.OffsetDateTime;
 
 public interface SolicitudTableroFila {
 
@@ -20,13 +20,13 @@ public interface SolicitudTableroFila {
 
     String getEstado();
 
-    Instant getCreadaEn();
+    OffsetDateTime getCreadaEn();
 
-    Instant getRespondidaEn();
+    OffsetDateTime getRespondidaEn();
 
-    Instant getAceptadaEn();
+    OffsetDateTime getAceptadaEn();
 
-    Instant getFinalizadaEn();
+    OffsetDateTime getFinalizadaEn();
 
     Long getVersion();
 

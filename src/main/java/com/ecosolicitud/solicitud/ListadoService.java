@@ -1,6 +1,7 @@
 package com.ecosolicitud.solicitud;
 
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -126,8 +127,8 @@ public class ListadoService {
                 instante(f.getAceptadaEn()));
     }
 
-    private static Instant instante(Instant t) {
-        return t;
+    private static Instant instante(OffsetDateTime t) {
+        return t == null ? null : t.toInstant();
     }
 
     private BandejaSolicitudes bandeja(List<SolicitudTablero> solicitudes,
