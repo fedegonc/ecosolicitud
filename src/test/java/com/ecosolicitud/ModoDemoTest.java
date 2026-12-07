@@ -92,7 +92,8 @@ class ModoDemoTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString(SALIR)));
         mvc.perform(get(Rutas.RAIZ).session(admin))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("class=\"rol-switch\"")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("overleaf.com")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("overleaf.com"))))
                 .andExpect(content().string(org.hamcrest.Matchers.not(
                         org.hamcrest.Matchers.containsString(Rutas.DEMO_REINICIAR))));
         mvc.perform(get(Rutas.RAIZ))

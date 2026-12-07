@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.view.RedirectView;
 
 import com.ecosolicitud.guia.GuiaService;
+import com.ecosolicitud.organizacion.OrganizacionInfo;
 import com.ecosolicitud.organizacion.OrganizacionService;
 import com.ecosolicitud.shared.ActorSesion;
 import com.ecosolicitud.shared.Rol;
@@ -47,9 +48,10 @@ class PortadaController {
         }
         var local = localidad(ciudad);
         modelo.addAttribute("pagina", DesignDatos.para(local, sesion.rol(), guia));
+        // la portada muestra los centros de las dos ciudades: el selector de
+        // ciudad cambia el modo informativo, no el mapa
         modelo.addAttribute("centros", organizaciones.todas().stream()
-                .filter(o -> o.habilitada() && o.ciudad() != null
-                        && o.ciudad().name().equals(local.name()))
+                .filter(OrganizacionInfo::habilitada)
                 .toList());
         return "portada";
     }
