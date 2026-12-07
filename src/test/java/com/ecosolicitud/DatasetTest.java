@@ -67,17 +67,14 @@ class DatasetTest {
     @Test
     void datasetDeEjemploBinacional() {
         demo.reiniciar();
-        String paso = "Centro de ejemplo – Paso del Enano";
-        String microcentro = "Centro de ejemplo – Microcentro";
-        String jardins = "Centro de exemplo – Jardins";
+        String paso = "Renacer del Norte";
+        String jardins = "Associação Novo Horizonte";
         assertThat(servicio.todas()).extracting(OrganizacionInfo::nombre, OrganizacionInfo::ciudad,
                         OrganizacionInfo::horario, OrganizacionInfo::telefono,
                         o -> o.materiales().stream().map(Material::getCodigo).toList())
                 .containsExactlyInAnyOrder(
                         tuple(paso, Ciudad.RIVERA, "Lunes a sábado, 7–19 h", "+598 00 000 001",
                                 List.of("PLASTICO", "CARTON", "PAPEL", "VIDRIO", "METAL", "LATAS")),
-                        tuple(microcentro, Ciudad.RIVERA, "Lunes a viernes, 8–17 h", "+598 00 000 002",
-                                List.of("CARTON", "PAPEL", "PLASTICO", "LATAS")),
                         tuple(jardins, Ciudad.LIVRAMENTO, "Consultar", "+55 00 0000-0003",
                                 List.of("PLASTICO", "CARTON", "PAPEL", "VIDRIO", "METAL", "LATAS")));
         assertThat(servicio.todas()).allSatisfy(o -> {
@@ -100,7 +97,7 @@ class DatasetTest {
                         tuple("Ana Rodríguez", "099 000 002", "Rivera, zona centro",
                                 paso, Estado.PENDIENTE, "Fondo", List.of("PLASTICO", "METAL")),
                         tuple("Bruno Pérez", "099 000 003", "Rivera",
-                                microcentro, Estado.PENDIENTE, "Dejar en la vereda", List.of("CARTON")),
+                                paso, Estado.PENDIENTE, "Dejar en la vereda", List.of("CARTON")),
                         tuple("Carla Santos", "(55) 90000-0004", "Bairro Parque do Sol, Livramento",
                                 jardins, Estado.RECHAZADA, "Fora do horário", List.of("VIDRIO")),
                         tuple("João Almeida", "(55) 90000-0005", "Bairro Cohab do Armour, Livramento",
@@ -124,17 +121,17 @@ class DatasetTest {
 
         var ids = servicio.todas().stream().map(OrganizacionInfo::id).toList();
         assertThat(ids).containsExactlyInAnyOrder(
-                "frontera-limpia", "acopio-verde", "coleta-solidaria");
+                "frontera-limpia", "coleta-solidaria");
         assertThat(servicio.buscar("coleta-solidaria").orElseThrow().ciudad())
                 .isEqualTo(Ciudad.LIVRAMENTO);
 
-        servicio.actualizarPerfil("acopio-verde",
+        servicio.actualizarPerfil("coleta-solidaria",
                 List.of(new Material("VIDRIO", "Vidrio", "frasco")),
                 "Horario alterado", "+598 92 999 888", null,
-                servicio.buscar("acopio-verde").orElseThrow().version());
+                servicio.buscar("coleta-solidaria").orElseThrow().version());
         demo.run(new DefaultApplicationArguments());
 
-        assertThat(servicio.buscar("acopio-verde").orElseThrow().horario())
+        assertThat(servicio.buscar("coleta-solidaria").orElseThrow().horario())
                 .isEqualTo("Horario alterado");
     }
 }

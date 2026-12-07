@@ -72,8 +72,8 @@ class ContenidoConsultaTest {
         var r = rest.getForEntity(Rutas.ESTADISTICAS, String.class);
         assertThat(r.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(r.getBody()).contains("Estadísticas del servicio")
-                .contains("Por centro", "Centro de ejemplo – Paso del Enano",
-                        "Centro de exemplo – Jardins", "periodo=todo")
+                .contains("Por centro", "Renacer del Norte",
+                        "Associação Novo Horizonte", "periodo=todo")
                 .doesNotContain("??");
         assertThat(rest.getForEntity(Rutas.ESTADISTICAS + "?periodo=invalido", String.class)
                 .getStatusCode()).as("un período desconocido cae al de 30 días").isEqualTo(HttpStatus.OK);

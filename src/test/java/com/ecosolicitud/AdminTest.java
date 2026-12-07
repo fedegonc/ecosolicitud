@@ -32,8 +32,8 @@ class AdminTest {
 
     private static final String PANEL_MODO = "/modo/dev";
     private static final String CLAVE = "clave-solo-de-pruebas";
-    private static final String CENTRO = "acopio-verde";
-    private static final String CENTRO_NOMBRE = "Microcentro";
+    private static final String CENTRO = "coleta-solidaria";
+    private static final String CENTRO_NOMBRE = "Associação Novo Horizonte";
     private static final String CUENTA_CENTRO = "renacer-norte";
     private static final String CLAVE_CENTRO = "centro-demo";
 

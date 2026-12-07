@@ -101,10 +101,9 @@ class SolicitudE4Test {
             driver.get(base + "/nueva?ciudad=RIVERA");
             var textos = driver.findElements(By.cssSelector(".opcion-centro")).stream()
                     .map(e -> e.getText()).toList();
-            assertThat(textos).hasSize(2);
-            assertThat(textos).anyMatch(t -> t.contains("Centro de ejemplo – Paso del Enano"));
-            assertThat(textos).anyMatch(t -> t.contains("Centro de ejemplo – Microcentro"));
-            assertThat(driver.getPageSource()).doesNotContain("Centro de exemplo – Jardins");
+            assertThat(textos).hasSize(1);
+            assertThat(textos).anyMatch(t -> t.contains("Renacer del Norte"));
+            assertThat(driver.getPageSource()).doesNotContain("Associação Novo Horizonte");
             assertThat(driver.findElements(By.cssSelector("input[name='materiales']"))).isEmpty();
         });
 
@@ -115,8 +114,14 @@ class SolicitudE4Test {
         });
 
         Allure.step("Cambiar de centro cambia los materiales", () -> {
-            driver.get(base + "/nueva?ciudad=RIVERA&organizacionId=acopio-verde");
+            var actual = organizaciones.buscar("coleta-solidaria").orElseThrow();
+            organizaciones.actualizarPerfil("coleta-solidaria",
+                    List.of(catalogo.resolver("CARTON"), catalogo.resolver("PAPEL"),
+                            catalogo.resolver("PLASTICO"), catalogo.resolver("LATAS")),
+                    actual.horario(), actual.telefono(), actual.ubicacion(), actual.version());
+            driver.get(base + "/nueva?ciudad=LIVRAMENTO&organizacionId=coleta-solidaria");
             assertThat(valores("materiales")).containsExactly("CARTON", "PAPEL", "PLASTICO", "LATAS");
+            demo.reiniciar();
         });
 
         Allure.step("Un material que el centro no recibe se poda del estado", () -> {
@@ -133,21 +138,21 @@ class SolicitudE4Test {
         Allure.step("Sin JavaScript el botón Continuar avanza el paso (RF-09)", () -> {
             new Select(driver.findElement(By.name("ciudad"))).selectByValue("RIVERA");
             driver.findElement(By.cssSelector("button[formmethod='get']")).click();
-            assertThat(driver.findElements(By.cssSelector(".opcion-centro"))).hasSize(2);
+            assertThat(driver.findElements(By.cssSelector(".opcion-centro"))).hasSize(1);
         });
 
         Allure.step("Nueva solicitud desde /acopios fija el centro sin repetir la lista (RF-09)", () -> {
             driver.get(base + Rutas.ACOPIOS);
             driver.findElement(By.cssSelector(
-                    ".tarjeta a[href*='organizacionId=acopio-verde']")).click();
+                    ".tarjeta a[href*='organizacionId=coleta-solidaria']")).click();
             var fijado = driver.findElements(
                     By.cssSelector("input[name='organizacionId'][type='hidden']"));
             assertThat(fijado).hasSize(1);
-            assertThat(fijado.get(0).getAttribute("value")).isEqualTo("acopio-verde");
+            assertThat(fijado.get(0).getAttribute("value")).isEqualTo("coleta-solidaria");
             assertThat(driver.findElements(By.cssSelector(".opcion-centro"))).isEmpty();
             assertThat(driver.findElements(By.cssSelector("input[name='materiales']"))).isNotEmpty();
             driver.findElement(By.linkText("Cambiar")).click();
-            assertThat(driver.findElements(By.cssSelector(".opcion-centro"))).hasSize(2);
+            assertThat(driver.findElements(By.cssSelector(".opcion-centro"))).hasSize(1);
         });
 
         Allure.step("El contacto va antes que la ubicación, con el nombre precargado", () -> {
@@ -203,7 +208,7 @@ class SolicitudE4Test {
             driver.findElement(By.cssSelector("main form[method='post'] button[type='submit']")).click();
             assertThat(driver.getCurrentUrl()).endsWith(Rutas.MIS_SOLICITUDES);
             assertThat(driver.findElement(By.cssSelector("main [role='status']")).getText())
-                    .contains("enviada a Centro de ejemplo – Paso del Enano");
+                    .contains("enviada a Renacer del Norte");
             var creada = servicio.todas().get(servicio.todas().size() - 1);
             assertThat(servicio.todas()).hasSize(antes + 1);
             assertThat(creada.estado()).isEqualTo(Estado.PENDIENTE);
@@ -361,7 +366,7 @@ class SolicitudE4Test {
                     organizaciones.buscar("frontera-limpia").orElseThrow()));
             demo.reiniciar();
             assertThat(servicio.todas()).hasSize(6);
-            assertThat(organizaciones.todas()).hasSize(3);
+            assertThat(organizaciones.todas()).hasSize(2);
             assertThat(listados.misSolicitudes("ciudadano-demo", Filtro.TODAS, 1)
                     .getTotalElements()).isEqualTo(2);
         });

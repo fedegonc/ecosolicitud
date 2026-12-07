@@ -74,8 +74,8 @@ class SolicitudE5Test {
         org.post(Rutas.DEMO_ROL, b -> b.add("rol", "ORGANIZACION"));
         org.post(Rutas.DEMO_ORGANIZACION, b -> b.add("id", "frontera-limpia"));
 
-        var pendiente = buscar(Estado.PENDIENTE, "Paso del Enano");
-        var enCurso = buscar(Estado.EN_CURSO, "Paso del Enano");
+        var pendiente = buscar(Estado.PENDIENTE, "Renacer del Norte");
+        var enCurso = buscar(Estado.EN_CURSO, "Renacer del Norte");
 
         Allure.step("Acepta una pendiente → EN_CURSO con mensaje", () -> {
             var r = org.post(Rutas.expandir(Rutas.ORG_ACEPTAR, pendiente.id()),
@@ -103,10 +103,10 @@ class SolicitudE5Test {
             assertThat(despues.finalizadaEn()).isNotNull();
         });
 
-        org.post(Rutas.DEMO_ORGANIZACION, b -> b.add("id", "acopio-verde"));
+        org.post(Rutas.DEMO_ORGANIZACION, b -> b.add("id", "coleta-solidaria"));
 
         Allure.step("Versión desactualizada → conflicto sin cambios (FE-02)", () -> {
-            var s = buscar(Estado.PENDIENTE, "Microcentro");
+            var s = buscar(Estado.PENDIENTE, "Associação Novo Horizonte");
             var r = org.post(Rutas.expandir(Rutas.ORG_ACEPTAR, s.id()),
                     b -> b.add("version", "99"));
             assertThat(r.getBody()).contains("cambió antes");
@@ -114,7 +114,7 @@ class SolicitudE5Test {
         });
 
         Allure.step("Transición inválida → mensaje y estado intacto (FE-03)", () -> {
-            var s = buscar(Estado.PENDIENTE, "Microcentro");
+            var s = buscar(Estado.PENDIENTE, "Associação Novo Horizonte");
             var r = org.post(Rutas.expandir(Rutas.ORG_COMPLETAR, s.id()),
                     b -> b.add("version", String.valueOf(s.version())));
             assertThat(r.getBody()).contains("no admite");
@@ -122,8 +122,8 @@ class SolicitudE5Test {
         });
 
         Allure.step("Otra organización intenta aceptar → 403 sin cambios", () -> {
-            org.post(Rutas.DEMO_ORGANIZACION, b -> b.add("id", "coleta-solidaria"));
-            var s = buscar(Estado.PENDIENTE, "Microcentro");
+            org.post(Rutas.DEMO_ORGANIZACION, b -> b.add("id", "frontera-limpia"));
+            var s = buscar(Estado.PENDIENTE, "Associação Novo Horizonte");
             var r = org.post(Rutas.expandir(Rutas.ORG_ACEPTAR, s.id()),
                     b -> b.add("version", String.valueOf(s.version())));
             assertThat(r.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
@@ -168,7 +168,7 @@ class SolicitudE5Test {
         });
 
         Allure.step("Cancelar una solicitud en curso es rechazado (CA-09)", () -> {
-            var s = buscar(Estado.EN_CURSO, "Paso del Enano");
+            var s = buscar(Estado.EN_CURSO, "Renacer del Norte");
             var r = ciudadano.post(Rutas.expandir(Rutas.MIS_CANCELAR, s.id()),
                     b -> b.add("version", String.valueOf(s.version())));
             assertThat(r.getBody()).contains("no admite");
@@ -213,8 +213,11 @@ class SolicitudE5Test {
                     "Rechazada", "Cancelada");
             var secciones = driver.findElements(By.cssSelector("main section"));
             var pendientes = secciones.get(0).findElements(By.cssSelector(".tarjeta.est-pendiente"));
-            assertThat(pendientes).hasSize(1);
-            assertThat(pendientes.get(0).getText()).contains("Ana Rodríguez", "Pendiente");
+            assertThat(pendientes).hasSize(2);
+            assertThat(pendientes).anySatisfy(t ->
+                    assertThat(t.getText()).contains("Ana Rodríguez", "Pendiente"));
+            assertThat(pendientes).anySatisfy(t ->
+                    assertThat(t.getText()).contains("Bruno Pérez", "Pendiente"));
             assertThat(secciones.get(1).findElements(By.cssSelector(".tarjeta.est-en_curso")))
                     .hasSize(1);
             var completadas = secciones.get(2).findElements(By.cssSelector(".tarjeta"));

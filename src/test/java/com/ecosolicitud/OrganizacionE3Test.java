@@ -80,8 +80,8 @@ class OrganizacionE3Test {
                     .containsExactly("Rivera", "Sant'Ana do Livramento");
             var fichas = driver.findElements(By.cssSelector(".tarjeta h3"));
             assertThat(fichas.stream().map(e -> e.getText()).toList())
-                    .containsExactlyInAnyOrder("Centro de ejemplo – Paso del Enano",
-                            "Centro de ejemplo – Microcentro", "Centro de exemplo – Jardins");
+                    .containsExactlyInAnyOrder("Renacer del Norte",
+                            "Associação Novo Horizonte");
             assertThat(driver.findElements(By.cssSelector(".tarjeta .etiqueta-material")))
                     .isNotEmpty();
             assertThat(driver.getPageSource()).contains("+598");
@@ -92,7 +92,7 @@ class OrganizacionE3Test {
                     .click();
             var seleccionada = driver.findElements(By.cssSelector("#org-select option"))
                     .stream().filter(e -> e.isSelected()).findFirst().orElseThrow();
-            assertThat(seleccionada.getAttribute("value")).isEqualTo("acopio-verde");
+            assertThat(seleccionada.getAttribute("value")).isEqualTo("coleta-solidaria");
         });
 
         Allure.step("Elegir frontera-limpia hace que el perfil muestre esa organización", () -> {
@@ -101,7 +101,7 @@ class OrganizacionE3Test {
                     .click();
             driver.findElement(By.cssSelector(".org-switch button[type='submit']")).click();
             driver.get(base + Rutas.ORG_PERFIL);
-            assertThat(driver.getPageSource()).contains("Centro de ejemplo – Paso del Enano");
+            assertThat(driver.getPageSource()).contains("Renacer del Norte");
             var chequeados = driver.findElements(
                     By.cssSelector("input[name='materiales']:checked")).stream()
                     .map(e -> e.getAttribute("value")).toList();
@@ -158,33 +158,33 @@ class OrganizacionE3Test {
         });
 
         Allure.step("Id de sesión obsoleto cae a la primera organización del orden", () -> {
-            var sinAcopioVerde = servicio.todas().stream()
-                    .filter(o -> !o.id().equals("acopio-verde")).toList();
-            servicio.reemplazarTodas(sinAcopioVerde);
+            var sinFrontera = servicio.todas().stream()
+                    .filter(o -> !o.id().equals("frontera-limpia")).toList();
+            servicio.reemplazarTodas(sinFrontera);
             driver.get(base + Rutas.ORG_PERFIL);
-            assertThat(driver.getPageSource()).contains("Centro de exemplo – Jardins");
+            assertThat(driver.getPageSource()).contains("Associação Novo Horizonte");
             demo.reiniciar();
         });
 
         Allure.step("El reinicio queda fuera de la web; los tests pueden restaurar su dataset", () -> {
-            servicio.actualizarPerfil("acopio-verde", List.of(mat("VIDRIO")),
+            servicio.actualizarPerfil("coleta-solidaria", List.of(mat("VIDRIO")),
                     "Alterado", "+598 92 999 888", null,
-                    servicio.buscar("acopio-verde").orElseThrow().version());
+                    servicio.buscar("coleta-solidaria").orElseThrow().version());
             driver.get(base + Rutas.ORG_SOLICITUDES);
             assertThat(driver.findElements(By.cssSelector(".reiniciar"))).isEmpty();
             assertThat(postConCsrf(Rutas.DEMO_REINICIAR, "volver", Rutas.ORG_SOLICITUDES)
                     .getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
             demo.reiniciar();
-            assertThat(servicio.buscar("acopio-verde").orElseThrow().horario())
-                    .isEqualTo("Lunes a viernes, 8–17 h");
-            assertThat(servicio.todas()).hasSize(3);
+            assertThat(servicio.buscar("coleta-solidaria").orElseThrow().horario())
+                    .isEqualTo("Consultar");
+            assertThat(servicio.todas()).hasSize(2);
         });
 
-        Allure.step("Jardins se muestra con materiales en portugués y sin electrónicos", () -> {
+        Allure.step("Associação Novo Horizonte se muestra con materiales en portugués y sin electrónicos", () -> {
             driver.findElement(By.cssSelector(".sidebar .rol-switch button[value='CIUDADANO']")).click();
             driver.get(base + Rutas.ACOPIOS + "?lang=pt");
             var jardins = driver.findElements(By.cssSelector("article.tarjeta")).stream()
-                    .filter(t -> t.getText().contains("Centro de exemplo – Jardins"))
+                    .filter(t -> t.getText().contains("Associação Novo Horizonte"))
                     .findFirst().orElseThrow();
             assertThat(jardins.getText()).contains("Consultar", "+55 00 0000-0003",
                     "Plástico", "Papelão", "Papel", "Vidro", "Metal", "Latas")

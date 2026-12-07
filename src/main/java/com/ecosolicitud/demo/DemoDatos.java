@@ -27,19 +27,13 @@ final class DemoDatos {
 
     static List<OrganizacionInfo> organizaciones(CatalogoMateriales cat) {
         return List.of(
-                new OrganizacionInfo("frontera-limpia", "Centro de ejemplo – Paso del Enano",
+                new OrganizacionInfo("frontera-limpia", "Renacer del Norte",
                         Ciudad.RIVERA,
                         List.of(m(cat, "PLASTICO"), m(cat, "CARTON"), m(cat, "PAPEL"),
                                 m(cat, "VIDRIO"), m(cat, "METAL"), m(cat, "LATAS")),
                         "Lunes a sábado, 7–19 h", "+598 00 000 001",
                         new Ubicacion(-30.9120, -55.5560), 0, true),
-                new OrganizacionInfo("acopio-verde", "Centro de ejemplo – Microcentro",
-                        Ciudad.RIVERA,
-                        List.of(m(cat, "CARTON"), m(cat, "PAPEL"),
-                                m(cat, "PLASTICO"), m(cat, "LATAS")),
-                        "Lunes a viernes, 8–17 h", "+598 00 000 002",
-                        new Ubicacion(-30.9050, -55.5508), 0, true),
-                new OrganizacionInfo("coleta-solidaria", "Centro de exemplo – Jardins",
+                new OrganizacionInfo("coleta-solidaria", "Associação Novo Horizonte",
                         Ciudad.LIVRAMENTO,
                         List.of(m(cat, "PLASTICO"), m(cat, "CARTON"), m(cat, "PAPEL"),
                                 m(cat, "VIDRIO"), m(cat, "METAL"), m(cat, "LATAS")),
@@ -84,7 +78,7 @@ final class DemoDatos {
                 new SolicitudSemilla("vecino-bruno", "Bruno Pérez", "099 000 003",
                         "Rivera", null, null,
                         List.of(m(cat, "CARTON")),
-                        "acopio-verde", "Dejar en la vereda", Estado.PENDIENTE,
+                        "frontera-limpia", "Dejar en la vereda", Estado.PENDIENTE,
                         ahora.minus(1, ChronoUnit.DAYS), null, null),
                 new SolicitudSemilla("vecina-carla", "Carla Santos", "(55) 90000-0004",
                         "Bairro Parque do Sol, Livramento", null, null,
@@ -110,11 +104,11 @@ final class DemoDatos {
                         "Ana Rodríguez", false, ahora.minus(2, ChronoUnit.DAYS)),
                 new AvisoSemilla("ciudadano-demo", idDe(solicitudes,
                         "Martina López", Estado.EN_CURSO), TipoAviso.ACEPTADA,
-                        "Centro de ejemplo – Paso del Enano", false,
+                        "Renacer del Norte", false,
                         ahora.minus(3, ChronoUnit.DAYS)),
                 new AvisoSemilla("ciudadano-demo", idDe(solicitudes,
                         "Martina López", Estado.COMPLETADA), TipoAviso.COMPLETADA,
-                        "Centro de ejemplo – Paso del Enano", true,
+                        "Renacer del Norte", true,
                         ahora.minus(4, ChronoUnit.DAYS)));
     }
 

@@ -50,7 +50,7 @@ class NombreSolicitudTest {
     @DisplayName("El nombre reemplazado se guarda y muestra sin concatenar el precargado")
     void nombreExacto(String nombre) {
         String base = "http://localhost:" + port;
-        driver.get(base + "/nueva?ciudad=RIVERA&organizacionId=acopio-verde");
+        driver.get(base + "/nueva?ciudad=RIVERA&organizacionId=frontera-limpia");
         var campo = driver.findElement(By.name("nombre"));
         assertThat(campo.getAttribute("value")).isEqualTo("Martina López");
         campo.clear();
@@ -68,6 +68,9 @@ class NombreSolicitudTest {
         driver.findElement(By.cssSelector(".sidebar .rol-switch button[value='ORGANIZACION']"))
                 .click();
         assertThat(driver.getCurrentUrl()).endsWith(Rutas.ORG_SOLICITUDES);
+        driver.findElement(By.cssSelector(
+                "#org-select option[value='frontera-limpia']")).click();
+        driver.findElement(By.cssSelector(".org-switch button[type='submit']")).click();
         var tarjeta = driver.findElements(By.cssSelector("article.tarjeta h3")).stream()
                 .filter(e -> e.getText().startsWith("#" + creada.id() + " · "))
                 .findFirst().orElseThrow();

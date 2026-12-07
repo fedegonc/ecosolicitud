@@ -57,7 +57,7 @@ class CentroLoginTest {
 
         var propia = servicio.todas().stream()
                 .filter(s -> s.estado() == Estado.PENDIENTE
-                        && s.organizacionNombre().contains("Paso del Enano"))
+                        && s.organizacionNombre().contains("Renacer del Norte"))
                 .findFirst().orElseThrow();
         org.refrescar(Rutas.ORG_SOLICITUDES);
         var r = org.post(Rutas.expandir(Rutas.ORG_ACEPTAR, propia.id()),
@@ -65,7 +65,7 @@ class CentroLoginTest {
         assertThat(r.getBody()).contains("aceptada");
 
         var ajena = servicio.todas().stream()
-                .filter(s -> !s.organizacionNombre().contains("Paso del Enano"))
+                .filter(s -> !s.organizacionNombre().contains("Renacer del Norte"))
                 .findFirst().orElseThrow();
         var r2 = org.post(Rutas.expandir(Rutas.ORG_ACEPTAR, ajena.id()),
                 b -> b.add("version", "0"));
