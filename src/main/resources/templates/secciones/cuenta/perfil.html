@@ -11,6 +11,8 @@
        th:text="#{cuenta.perfil.guardado}">Los datos de tu cuenta quedaron guardados.</p>
     <p class="caja banner" role="status" th:if="${recuperada}"
        th:text="#{cuenta.perfil.recuperada}">Entraste con un código: cambiá tu clave acá.</p>
+    <p class="caja banner alerta" role="alert" th:if="${alertaCodigo}"
+       th:text="#{${alertaCodigo}}">Alerta</p>
     <form th:action="@{${rutas.CUENTA_PERFIL}}" method="post">
         <div class="resumen-errores" role="alert" tabindex="-1" th:if="${!errores.isEmpty()}">
             <p th:text="#{perfil.resumen.titulo}">Revisá estos datos antes de guardar</p>
@@ -50,6 +52,17 @@
         </label>
         <button type="submit" th:text="#{cuenta.perfil.guardar}">Guardar cambios</button>
     </form>
+    <section class="caja">
+        <h2 th:text="#{cuenta.eliminar.titulo}">Eliminar mi cuenta</h2>
+        <p th:text="#{cuenta.eliminar.aviso}">Se borran tus datos personales y tus solicitudes quedan sin nombre, teléfono ni dirección.</p>
+        <form th:action="@{${rutas.CUENTA_ELIMINAR}}" method="post">
+            <label class="campo">
+                <span th:text="#{cuenta.eliminar.clave}">Contraseña actual</span>
+                <input type="password" name="clave" required autocomplete="current-password">
+            </label>
+            <button type="submit" class="peligro" th:text="#{cuenta.eliminar.boton}">Eliminar mi cuenta</button>
+        </form>
+    </section>
     <script th:if="${!errores.isEmpty()}">document.querySelector('.resumen-errores').focus();</script>
 </main>
 </body>

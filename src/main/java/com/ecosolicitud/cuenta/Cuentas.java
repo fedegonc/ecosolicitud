@@ -10,8 +10,10 @@ import com.ecosolicitud.shared.Rol;
 
 import com.ecosolicitud.cuenta.interno.UsuarioEntidad;
 import com.ecosolicitud.cuenta.interno.UsuariosRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 // Registro y entrada por celular. Java puro: el repositorio y el cifrado
 // llegan por constructor (en Spring, JPA y BCryptPasswordEncoder).
@@ -23,14 +25,43 @@ public class Cuentas {
     public static final int CLAVE_MAXIMA_BYTES = 72;
     private final UsuariosRepository usuarios;
     private final PasswordEncoder cifrado;
+    private final ApplicationEventPublisher eventos;
     // con un número inexistente se compara igual contra un hash: el tiempo
     // de respuesta no delata qué números tienen cuenta
     private final String hashSinCuenta;
 
-    public Cuentas(UsuariosRepository usuarios, PasswordEncoder cifrado) {
+    public Cuentas(UsuariosRepository usuarios, PasswordEncoder cifrado,
+            ApplicationEventPublisher eventos) {
         this.usuarios = usuarios;
         this.cifrado = cifrado;
+        this.eventos = eventos;
         this.hashSinCuenta = cifrado.encode(UUID.randomUUID().toString());
+    }
+
+    // para "Eliminar mi cuenta": la clave actual tiene que coincidir
+    public boolean claveCorrecta(String usuarioId, String clave) {
+        return clave != null && usuarios.findById(usuarioId)
+                .map(u -> cifrado.matches(clave, u.getClaveHash()))
+                .orElse(false);
+    }
+
+    // Baja: borra los datos personales de la cuenta y avisa para que las
+    // solicitudes también se anonimicen (misma transacción).
+    @Transactional
+    public void eliminar(String usuarioId) {
+        var entidad = usuarios.findById(usuarioId).orElseThrow();
+        entidad.anonimizar();
+        usuarios.save(entidad);
+        eventos.publishEvent(new CuentaEliminada(usuarioId));
+    }
+
+    // cada inicio de sesión exitoso refresca la fecha de inactividad
+    @Transactional
+    public void registrarAcceso(String usuarioId) {
+        usuarios.findById(usuarioId).ifPresent(u -> {
+            u.registrarAcceso(Instant.now());
+            usuarios.save(u);
+        });
     }
 
     public Usuario registrarCiudadano(String nombre, String numero, Pais pais, String clave,

@@ -165,6 +165,18 @@ public class Solicitud implements SolicitudMedicion {
         cerrar(Estado.CANCELADA, ahora);
     }
 
+    // Baja de la cuenta: quita todo lo que identifica al vecino (dirección
+    // exacta, contacto, referencia, nota, mapa). Conserva fechas, estado,
+    // materiales y centro para que el historial y las métricas sigan sirviendo.
+    public void anonimizar() {
+        this.direccion = "Dirección eliminada";
+        this.contacto = "Eliminado";
+        this.referencia = null;
+        this.nota = null;
+        this.latitud = null;
+        this.longitud = null;
+    }
+
     public Ubicacion ubicacion() {
         return latitud == null || longitud == null ? null
                 : new Ubicacion(latitud, longitud);

@@ -47,6 +47,10 @@ public class UsuarioEntidad {
     // (null en cuentas anteriores a este aviso)
     private Instant privacidadAceptadaEn;
 
+    // último inicio de sesión: base de la baja por inactividad (null en
+    // cuentas anteriores a este campo; la tarea les pone fecha al primer barrido)
+    private Instant ultimoAcceso;
+
     protected UsuarioEntidad() {
     }
 
@@ -80,5 +84,23 @@ public class UsuarioEntidad {
 
     public void aceptarPrivacidad(Instant cuando) {
         this.privacidadAceptadaEn = cuando;
+    }
+
+    public void registrarAcceso(Instant cuando) {
+        this.ultimoAcceso = cuando;
+    }
+
+    // Baja: quita los datos personales y deja la cuenta inactiva. Teléfono y
+    // nombre son únicos y no admiten nulo, así que van con una marca aleatoria
+    // que no coincide con ningún dato real. La clave queda vacía: no hay forma
+    // de entrar.
+    public void anonimizar() {
+        String marca = java.util.UUID.randomUUID().toString().replace("-", "")
+                .substring(0, 12);
+        this.telefono = "anon" + marca;
+        this.nombre = "anon" + marca;
+        this.email = null;
+        this.claveHash = "";
+        this.activo = false;
     }
 }

@@ -51,6 +51,7 @@ public final class Rutas {
     public static final String CUENTA_SALIR = "/cuenta/salir";
     public static final String CUENTA_CONDICIONES = "/cuenta/condiciones";
     public static final String CUENTA_PERFIL = "/cuenta/perfil";
+    public static final String CUENTA_ELIMINAR = "/cuenta/perfil/eliminar";
     public static final String CUENTA_RECUPERAR = "/cuenta/recuperar";
     public static final String CUENTA_RECUPERAR_VERIFICAR = CUENTA_RECUPERAR + "/verificar";
 

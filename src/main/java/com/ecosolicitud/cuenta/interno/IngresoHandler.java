@@ -2,6 +2,7 @@ package com.ecosolicitud.cuenta.interno;
 
 import java.io.IOException;
 
+import com.ecosolicitud.cuenta.Cuentas;
 import com.ecosolicitud.shared.ActorSesion;
 import com.ecosolicitud.shared.Rutas;
 import com.ecosolicitud.shared.Seccion;
@@ -18,9 +19,11 @@ import org.springframework.stereotype.Component;
 public class IngresoHandler implements AuthenticationSuccessHandler {
 
     private final ObjectProvider<ActorSesion> actor;
+    private final Cuentas cuentas;
 
-    IngresoHandler(ObjectProvider<ActorSesion> actor) {
+    IngresoHandler(ObjectProvider<ActorSesion> actor, Cuentas cuentas) {
         this.actor = actor;
+        this.cuentas = cuentas;
     }
 
     @Override
@@ -30,6 +33,7 @@ public class IngresoHandler implements AuthenticationSuccessHandler {
         if (auth.getPrincipal() instanceof UsuarioPrincipal u) {
             actor.getObject().autenticar(u.getCiudadanoId(), u.getNombre(),
                     u.getRol(), u.getOrganizacionId());
+            cuentas.registrarAcceso(u.getCiudadanoId());
             destino = Seccion.inicioDe(u.getRol());
             // el vecino vuelve a la página que había pedido (QR, enlace compartido)
             if (u.getRol() == com.ecosolicitud.shared.Rol.CIUDADANO) {

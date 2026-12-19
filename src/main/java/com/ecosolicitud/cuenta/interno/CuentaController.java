@@ -13,9 +13,11 @@ import com.ecosolicitud.shared.Seccion;
 import com.ecosolicitud.shared.Volver;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -111,6 +113,31 @@ class CuentaController {
         return "secciones/cuenta/perfil";
     }
 
+    // baja voluntaria: exige la clave actual; con clave incorrecta no borra nada
+    @PostMapping(Rutas.CUENTA_ELIMINAR)
+    String eliminarCuenta(@RequestParam(required = false) String clave,
+            HttpServletRequest request, HttpServletResponse response,
+            RedirectAttributes redir) {
+        var actual = actor.getObject().actual();
+        if (actual.rol() != Rol.CIUDADANO) {
+            return "redirect:" + Seccion.inicioDe(actual.rol());
+        }
+        if (usuarios.findById(actual.ciudadanoId()).isEmpty()) {
+            // sesión demo: no hay cuenta real que dar de baja
+            return "redirect:" + Rutas.CUENTA_PERFIL;
+        }
+        if (!cuentas.claveCorrecta(actual.ciudadanoId(), clave)) {
+            redir.addFlashAttribute("alertaCodigo", "cuenta.eliminar.clave.error");
+            return "redirect:" + Rutas.CUENTA_PERFIL;
+        }
+        cuentas.eliminar(actual.ciudadanoId());
+        new SecurityContextLogoutHandler().logout(request, response,
+                SecurityContextHolder.getContext().getAuthentication());
+        SecurityContextHolder.clearContext();
+        redir.addFlashAttribute("avisoCodigo", "cuenta.eliminada.aviso");
+        return "redirect:" + Rutas.RAIZ;
+    }
+
     // el país se infiere del celular guardado: 598 es Uruguay, 55 Brasil
     private static Pais paisDe(String telefono) {
         return telefono.startsWith("598") ? Pais.UY : Pais.BR;
@@ -196,6 +223,7 @@ class CuentaController {
     private String entrarCon(UsuarioPrincipal principal, HttpServletRequest request,
             RedirectAttributes redir) {
         IngresoSesion.entrar(request, principal, actor.getObject());
+        cuentas.registrarAcceso(principal.getCiudadanoId());
         redir.addFlashAttribute("avisoCodigo", "cuenta.bienvenida");
         redir.addFlashAttribute("avisoId", principal.getNombre());
         return "redirect:" + Volver.tomar(request)

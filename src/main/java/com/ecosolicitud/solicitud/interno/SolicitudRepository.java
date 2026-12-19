@@ -16,6 +16,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
 
+    java.util.List<Solicitud> findByCiudadano_Id(String ciudadanoId);
+
     Page<Solicitud> findByCiudadano_IdAndEstadoInOrderByCreadaEnDesc(
             String ciudadanoId, Collection<Estado> estados, Pageable pageable);
 
