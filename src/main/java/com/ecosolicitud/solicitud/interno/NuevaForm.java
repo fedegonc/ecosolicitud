@@ -8,6 +8,7 @@ import com.ecosolicitud.shared.Limites;
 import com.ecosolicitud.shared.Material;
 import com.ecosolicitud.shared.Ubicacion;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -41,6 +42,9 @@ public class NuevaForm {
     private Double longitud;
     @Size(max = Limites.NOTA, message = "{error.largo}")
     private String nota;
+    // consentimiento del aviso de privacidad: obligatorio para enviar
+    @AssertTrue(message = "{nueva.error.consentimiento}")
+    private boolean consentimiento;
 
     // Thymeleaf la usa como ${form.ubicacion}: solo arma el valor si el par
     // vino completo y en rango — un input tocado a mano no rompe el render.

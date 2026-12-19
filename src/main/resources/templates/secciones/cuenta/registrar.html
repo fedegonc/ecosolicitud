@@ -58,6 +58,14 @@
                 </label>
                 <span class="error" th:if="${errores.containsKey('condiciones')}" th:text="#{${errores.get('condiciones')}}">Error</span>
             </div>
+            <div class="campo" th:classappend="${errores.containsKey('privacidad')} ? 'invalido'">
+                <label class="campo-check">
+                    <input type="checkbox" name="privacidad" required
+                           th:checked="${valores['privacidad'] == true}">
+                    <span th:utext="#{cuenta.privacidad}">Acepto el aviso de privacidad</span>
+                </label>
+                <span class="error" th:if="${errores.containsKey('privacidad')}" th:text="#{${errores.get('privacidad')}}">Error</span>
+            </div>
             <button type="submit" th:text="#{cuenta.registrar.boton}">Crear cuenta</button>
         </form>
     </section>

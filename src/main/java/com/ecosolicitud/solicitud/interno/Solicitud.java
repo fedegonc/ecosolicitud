@@ -83,6 +83,8 @@ public class Solicitud implements SolicitudMedicion {
     // se fija al aceptar y no se borra: una aceptada que después se rechaza sigue contando
     private Instant aceptadaEn;
     private Instant finalizadaEn;
+    // prueba del consentimiento del aviso de privacidad al enviar (null en datos semilla)
+    private Instant consentimientoEn;
     @Version
     private long version;
 
@@ -103,6 +105,7 @@ public class Solicitud implements SolicitudMedicion {
         sol.nota = nota;
         sol.estado = Estado.PENDIENTE;
         sol.creadaEn = Instant.now();
+        sol.consentimientoEn = sol.creadaEn;
         return sol;
     }
 

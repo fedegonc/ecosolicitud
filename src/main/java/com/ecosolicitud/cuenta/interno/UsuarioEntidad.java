@@ -1,5 +1,7 @@
 package com.ecosolicitud.cuenta.interno;
 
+import java.time.Instant;
+
 import com.ecosolicitud.shared.Limites;
 import com.ecosolicitud.shared.Rol;
 
@@ -41,6 +43,10 @@ public class UsuarioEntidad {
     @ColumnDefault("true")
     private boolean activo = true;
 
+    // prueba del consentimiento del aviso de privacidad al registrarse
+    // (null en cuentas anteriores a este aviso)
+    private Instant privacidadAceptadaEn;
+
     protected UsuarioEntidad() {
     }
 
@@ -70,5 +76,9 @@ public class UsuarioEntidad {
 
     public void cambiarActivo(boolean activo) {
         this.activo = activo;
+    }
+
+    public void aceptarPrivacidad(Instant cuando) {
+        this.privacidadAceptadaEn = cuando;
     }
 }

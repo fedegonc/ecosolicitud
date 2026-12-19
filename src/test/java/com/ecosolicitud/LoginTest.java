@@ -73,6 +73,7 @@ class LoginTest {
             b.add("nombre", "ana-prueba");
             b.add("contacto", "099777000");
             b.add("direccion", "Uruguay 100");
+            b.add("consentimiento", "on");
         });
         assertThat(listados.misSolicitudes(usuarioId, Filtro.TODAS, 1))
                 .hasSize(1).first().extracting(s -> s.nombreCiudadano())

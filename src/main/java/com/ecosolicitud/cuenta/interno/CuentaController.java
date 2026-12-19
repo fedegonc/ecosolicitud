@@ -143,12 +143,16 @@ class CuentaController {
     String crear(@RequestParam String nombre, @RequestParam String pais,
             @RequestParam String telefono, @RequestParam String clave,
             @RequestParam(required = false) String condiciones,
+            @RequestParam(required = false) String privacidad,
             @RequestParam(required = false) String email,
             HttpServletRequest request, RedirectAttributes redir, Model modelo) {
         // campo → clave de messages; la plantilla la traduce
         Map<String, String> errores = new LinkedHashMap<>();
         if (condiciones == null) {
             errores.put("condiciones", "cuenta.error.condiciones");
+        }
+        if (privacidad == null) {
+            errores.put("privacidad", "cuenta.error.privacidad");
         }
         Pais p;
         try {
@@ -182,7 +186,8 @@ class CuentaController {
                 "pais", pais == null ? "" : pais,
                 "telefono", telefono == null ? "" : telefono,
                 "email", email == null ? "" : email,
-                "condiciones", condiciones != null));
+                "condiciones", condiciones != null,
+                "privacidad", privacidad != null));
         return "secciones/cuenta/registrar";
     }
 

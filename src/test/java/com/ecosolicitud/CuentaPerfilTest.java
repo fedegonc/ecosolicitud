@@ -49,6 +49,7 @@ class CuentaPerfilTest {
             b.add("telefono", "099 300 400");
             b.add("clave", "reciclo2026");
             b.add("condiciones", "on");
+            b.add("privacidad", "on");
         });
         var antes = usuarios.findByNombre("perfilana").orElseThrow();
 
@@ -82,6 +83,7 @@ class CuentaPerfilTest {
             b.add("telefono", "099 500 600");
             b.add("clave", "reciclo2026");
             b.add("condiciones", "on");
+            b.add("privacidad", "on");
         });
         var antes = usuarios.findByNombre("perfilcorta").orElseThrow();
 

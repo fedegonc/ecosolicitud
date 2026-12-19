@@ -205,6 +205,7 @@ class SolicitudE4Test {
                     .sendKeys("099 111 000");
             driver.findElement(By.cssSelector("input[name='direccion']"))
                     .sendKeys("Uruguay 1000");
+            driver.findElement(By.name("consentimiento")).click();
             driver.findElement(By.cssSelector("main form[method='post'] button[type='submit']")).click();
             assertThat(driver.getCurrentUrl()).endsWith(Rutas.MIS_SOLICITUDES);
             assertThat(driver.findElement(By.cssSelector("main [role='status']")).getText())
@@ -222,6 +223,7 @@ class SolicitudE4Test {
             driver.findElement(By.cssSelector("input[name='materiales'][value='PLASTICO']"))
                     .click();
             driver.findElement(By.cssSelector("input[name='contacto']")).sendKeys("099 111 000");
+            driver.findElement(By.name("consentimiento")).click();
             driver.findElement(By.cssSelector("main form[method='post'] button[type='submit']")).click();
             assertThat(driver.findElements(By.cssSelector(".error"))).isNotEmpty();
             assertThat(servicio.todas()).hasSize(antes);
@@ -235,6 +237,7 @@ class SolicitudE4Test {
                 body.add("nombre", "N");
                 body.add("contacto", "T");
                 body.add("direccion", "Calle 1");
+                body.add("consentimiento", "on");
             });
             assertThat(respuesta.getStatusCode()).isEqualTo(HttpStatus.OK);
             assertThat(respuesta.getBody()).contains("al menos un material");
@@ -250,6 +253,7 @@ class SolicitudE4Test {
                 body.add("nombre", "N");
                 body.add("contacto", "T");
                 body.add("direccion", "x".repeat(121));
+                body.add("consentimiento", "on");
             });
             assertThat(respuesta.getBody()).contains("120");
             assertThat(servicio.todas()).hasSize(antes);
@@ -264,6 +268,7 @@ class SolicitudE4Test {
                 body.add("nombre", "N");
                 body.add("contacto", "T");
                 body.add("direccion", "Calle 1");
+                body.add("consentimiento", "on");
             });
             assertThat(respuesta.getBody()).contains("no lo recibe el centro elegido");
             assertThat(servicio.todas()).hasSize(antes);
@@ -278,6 +283,7 @@ class SolicitudE4Test {
                 body.add("nombre", "N");
                 body.add("contacto", "T");
                 body.add("direccion", "Calle 1");
+                body.add("consentimiento", "on");
             });
             assertThat(respuesta.getBody()).contains("Elegí un centro de la ciudad");
             assertThat(servicio.todas()).hasSize(antes);

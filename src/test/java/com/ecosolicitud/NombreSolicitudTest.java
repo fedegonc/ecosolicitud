@@ -59,6 +59,7 @@ class NombreSolicitudTest {
         driver.findElement(By.cssSelector("input[name='materiales'][value='CARTON']")).click();
         driver.findElement(By.name("contacto")).sendKeys("099 111 222");
         driver.findElement(By.name("direccion")).sendKeys("Dirección de prueba 123");
+        driver.findElement(By.name("consentimiento")).click();
         driver.findElement(By.cssSelector(".form-nueva button[type='submit']")).click();
         assertThat(driver.getCurrentUrl()).endsWith(Rutas.MIS_SOLICITUDES);
 

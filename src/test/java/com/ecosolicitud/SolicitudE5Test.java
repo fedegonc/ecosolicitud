@@ -151,6 +151,7 @@ class SolicitudE5Test {
                 b.add("nombre", "Martina López");
                 b.add("contacto", "099 000 111");
                 b.add("direccion", "Uruguay 100");
+                b.add("consentimiento", "on");
             });
             var todas = servicio.todas();
             propia[0] = todas.get(todas.size() - 1).id();
@@ -255,6 +256,7 @@ class SolicitudE5Test {
                 b.add("nombre", "Martina López");
                 b.add("contacto", "099 000 111");
                     b.add("direccion", "Uruguay 100");
+                    b.add("consentimiento", "on");
                 }));
         Allure.step("Mis solicitudes muestra Cancelar solo en la pendiente", () -> {
             driver.get(base + Rutas.MIS_SOLICITUDES);

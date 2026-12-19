@@ -1,5 +1,6 @@
 package com.ecosolicitud.cuenta;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -40,6 +41,7 @@ public class Cuentas {
         var entidad = new UsuarioEntidad(usuario.id(), telefono, usuario.claveHash(),
                 usuario.rol(), null, nombre.strip().toLowerCase());
         entidad.cambiarEmail(normalizarEmail(email));
+        entidad.aceptarPrivacidad(Instant.now());
         usuarios.save(entidad);
         return usuario;
     }

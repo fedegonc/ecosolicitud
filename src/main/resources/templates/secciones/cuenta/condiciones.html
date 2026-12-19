@@ -7,7 +7,8 @@
 <main layout:fragment="content">
     <h1 th:text="#{cuenta.condiciones.titulo}">Condiciones de uso</h1>
     <section class="tarjeta caja">
-        <p th:text="#{cuenta.condiciones.texto}">Texto</p>
+        <p th:utext="#{cuenta.condiciones.texto}">Texto</p>
+        <p th:utext="#{cuenta.condiciones.privacidad}">Aviso de privacidad</p>
         <p><a th:href="@{${rutas.CUENTA_REGISTRAR}}" th:text="#{cuenta.registrar.boton}">Volver al registro</a></p>
     </section>
 </main>

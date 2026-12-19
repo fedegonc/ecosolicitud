@@ -36,6 +36,7 @@
                             <textarea th:name="'p' + ${it.index}" rows="3" th:maxlength="${limites.RESPUESTA_TEXTO}"></textarea>
                         </label>
                     </th:block>
+                    <p class="ayuda" th:utext="#{opinion.privacidad}">Al responder aceptás el aviso de privacidad</p>
                     <button type="submit" th:text="#{opinion.respaldo.enviar}">Enviar</button>
                 </form>
                 </th:block>
